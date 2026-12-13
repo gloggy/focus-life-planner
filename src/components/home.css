@@ -1,0 +1,323 @@
+/* Home: the two tabs (משימות | מעקב) and רשימת המשימות. */
+
+.home-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--surface-solid);
+  border: 1px solid var(--stroke);
+}
+
+.home-tab {
+  position: relative;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.25s, color 0.25s;
+}
+
+.home-tab.on {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+}
+
+.home-tab-count {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.home-tab.on .home-tab-count {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.home-tab-dot {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #22d3ee 25%, transparent);
+}
+
+/* Switching tabs: the new pane eases in rather than jumping. */
+.home-pane {
+  animation: home-pane-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes home-pane-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---- רשימת המשימות ---- */
+.tl {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 12px 12px;
+  border-radius: 22px;
+  background: var(--surface-solid);
+  border: 1px solid var(--stroke);
+}
+
+.tl:not(.open) {
+  padding-bottom: 6px;
+}
+
+.tl-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tl-toggle {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 2px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tl-toggle b {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.tl-sum {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.tl-chev {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.tl.open .tl-chev {
+  transform: rotate(180deg);
+}
+
+.tl-edit {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  border: 1px solid var(--stroke);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.tl-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tl.open .tl-fold {
+  grid-template-rows: 1fr;
+}
+
+.tl-fold-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tl-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tl.open .tl-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.05s, 0s;
+}
+
+/* everything, in one wide card */
+.tl-all {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--stroke));
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface-solid));
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease);
+}
+
+.tl-all:active,
+.tl-card:active {
+  transform: scale(0.97);
+}
+
+.tl-all-ico {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.tl-all-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tl-all-text b {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.tl-all-text span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.tl-all-text em,
+.tl-meta em {
+  font-style: normal;
+  color: #f87171;
+}
+
+.tl-all-num {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* a card per topic */
+.tl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tl-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--area) 32%, var(--stroke));
+  background: color-mix(in srgb, var(--area) 13%, var(--surface-solid));
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease);
+}
+
+.tl-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.tl-emoji {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 19px;
+  background: color-mix(in srgb, var(--area) 24%, transparent);
+}
+
+.tl-num {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  color: color-mix(in srgb, var(--area) 65%, var(--text));
+}
+
+.tl-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.tl-meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+:root[data-theme="light"] .tl-card {
+  background: color-mix(in srgb, var(--area) 12%, #ffffff);
+}
+
+:root[data-theme="light"] .tl-num {
+  color: color-mix(in srgb, var(--area) 75%, #1c1b22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-pane {
+    animation: none;
+  }
+  .tl-fold,
+  .tl-body,
+  .tl-chev {
+    transition: none;
+  }
+}

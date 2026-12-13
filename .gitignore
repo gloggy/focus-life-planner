@@ -1,0 +1,9 @@
+node_modules
+dist
+dev-dist
+.vercel
+.DS_Store
+*.local
+
+.vercel
+.env*
